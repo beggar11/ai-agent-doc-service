@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-agent-doc-api
+    env: python
+    region: singapore
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: HF_ENDPOINT
+        value: https://hf-mirror.com
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        sync: false
+    plan: free
